@@ -24040,6 +24040,34 @@
         }
       }
     },
+    "la Kindle n'est plus connectée. Débranchez-la, rebranchez-la et attendez qu'elle affiche « Connectée à l'ordinateur »." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "der Kindle ist nicht mehr verbunden. Trennen Sie ihn, schließen Sie ihn wieder an und warten Sie, bis er „Mit Computer verbunden“ anzeigt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the Kindle is no longer connected. Unplug it, plug it back in and wait until it shows “Connected to computer”."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "el Kindle ya no está conectado. Desconéctalo, vuelve a conectarlo y espera a que muestre «Conectado al ordenador»."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de Kindle is niet meer verbonden. Koppel hem los, sluit hem opnieuw aan en wacht tot hij „Verbonden met computer” toont."
+          }
+        }
+      }
+    },
     "le titre ne peut pas être vide" : {
       "localizations" : {
         "de" : {

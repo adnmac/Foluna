@@ -302,26 +302,50 @@ public final class MTPKindle: KindleDevice, @unchecked Sendable {
     }
     /// libmtp n'est pas réentrante : toutes les opérations passent par cette file.
     private static let queue = DispatchQueue(label: "foluna.mtp")
+    /// Session gardée ouverte tant que la Kindle est branchée. libmtp classe les Kindle parmi les appareils
+    /// Android et réinitialise leur port USB à chaque fermeture de session : la Kindle coupe alors sa liaison
+    /// de données et disparaît jusqu'au prochain branchement. Une session par opération faisait donc échouer
+    /// un envoi dès le deuxième livre. Lue et écrite seulement dans `queue`.
+    nonisolated(unsafe) private static var session: OpaquePointer?
 
     public static var isLibraryAvailable: Bool { alx_mtp_available() == 1 }
 
     /// Détecte une Kindle MTP (opération légère, sans ouvrir de session).
     public static func detect() -> MTPKindle? {
         queue.sync {
-            guard alx_mtp_available() == 1, alx_mtp_detect_kindles() > 0 else { return nil }
+            guard alx_mtp_available() == 1, alx_mtp_detect_kindles() > 0 else {
+                // Kindle débranchée : la session gardée ne sert plus.
+                dropSession()
+                return nil
+            }
             return MTPKindle()
         }
     }
 
     private init() {}
 
+    /// Ferme la session gardée (appelé dans `queue`). La fermeture réinitialise le port USB : seulement
+    /// quand la Kindle est partie ou que la session ne répond plus.
+    private static func dropSession() {
+        guard let current = session else { return }
+        session = nil
+        alx_mtp_close(current)
+    }
+
     private func withSession<T>(_ body: (OpaquePointer) throws -> T) throws -> T {
         try Self.queue.sync {
-            guard let session = alx_mtp_open() else {
-                throw KindleError.transferFailed(
-                    String(localized: "impossible d'ouvrir la Kindle en MTP (fermez Android File Transfer ou tout autre outil MTP)"))
+            let session: OpaquePointer
+            if let current = Self.session {
+                session = current
+            } else {
+                guard let opened = alx_mtp_open() else {
+                    throw KindleError.transferFailed(alx_mtp_detect_kindles() > 0
+                        ? String(localized: "impossible d'ouvrir la Kindle en MTP (fermez Android File Transfer ou tout autre outil MTP)")
+                        : String(localized: "la Kindle n'est plus connectée. Débranchez-la, rebranchez-la et attendez qu'elle affiche « Connectée à l'ordinateur »."))
+                }
+                Self.session = opened
+                session = opened
             }
-            defer { alx_mtp_close(session) }
             var buffer = [CChar](repeating: 0, count: 256)
             alx_mtp_name(session, &buffer, buffer.count)
             let n = String(decoding: buffer.prefix { $0 != 0 }.map { UInt8(bitPattern: $0) }, as: UTF8.self)
@@ -330,7 +354,14 @@ public final class MTPKindle: KindleDevice, @unchecked Sendable {
             alx_mtp_serial(session, &serialBuffer, serialBuffer.count)
             let s = String(decoding: serialBuffer.prefix { $0 != 0 }.map { UInt8(bitPattern: $0) }, as: UTF8.self)
             if !s.isEmpty { serial = s }
-            return try body(session)
+            do {
+                return try body(session)
+            } catch {
+                // Session périmée (Kindle débranchée puis rebranchée entre deux opérations) ou en erreur :
+                // la prochaine opération en rouvre une.
+                Self.dropSession()
+                throw error
+            }
         }
     }
 
