@@ -20,7 +20,7 @@ A Windows version (library and USB sending to Kindle and Kobo) is in progress in
 - Sending to the Kindle: direct copy of MOBI/AZW3/PDF, **automatic EPUB → AZW3 conversion** (the Kindle does not read EPUB over USB), with a cover thumbnail.
 - **Reading window** (⌘L or double-click) for EPUB, MOBI, AZW3 and PDF: keyboard page turns, table of contents, resumes where you stopped (“% read” in the book's details), text size, an “Aa” menu with the font (the book's own, or a macOS font with or without serifs: New York, Charter, Iowan Old Style, Georgia, Avenir Next…) and light, sepia or dark pages, highlights (⇧⌘H) stored with the Kindle's in “Notes and Highlights”, from where they reopen the reading window at their passage, and their notes (click the highlighted passage) and colours, editable on both sides. Topics (“Road renovation”, a thesis) group highlights, a passage can belong to several, and they name their colours (yellow = construction); the reading window picks the book's topic, notes can be filtered by colour and topic, and each topic has its own sidebar page: all its notes from every book, sorted by named colour, by book or by date, and exported to Markdown in that order.
 - **Footnotes and side-by-side reading**: a click on a footnote reference opens the note without leaving the page, in a bubble when it is short, otherwise in a panel next to the page (Reading › Footnotes, ⌥⌘N) that lists the chapter's notes and can follow your reading. Reading › Compare with Another Book (⌥⌘C) opens another book alongside, such as a translation or another edition: both pages move together, chapter facing chapter, even when one edition has an extra preface or splits a chapter.
-- **Search inside books**: the search field looks in titles, authors… or in the text of the books (EPUB, MOBI, AZW3, PDF), indexed in the background, one file per book, with an “Exact Spelling” option (case and accents); each matching book shows its excerpts, and an excerpt opens the reading window at the passage, with the list of matches in the left column and ⌘G / ⇧⌘G to move between them.
+- **Search inside books**: the search field looks in titles, authors… or in the text of the books (EPUB, MOBI, AZW3, PDF), indexed in the background, one file per book, with an “Exact Spelling” option (case and accents); each matching book shows its excerpts, and an excerpt opens the reading window at the passage, with the list of matches in the left column and ⌘G / ⇧⌘G to move between them. In the reading window, ⌘F (Reading › Search in Book…) searches the open book as you type, with the same list of matches.
 - PDF: as is, **with cropped margins** (the text looks bigger) or as **resizable text** (text extracted to AZW3, chapters taken from the PDF's outline); the original is never modified.
 - **MOBI/AZW3 → EPUB conversion** (KF7, KF8 and hybrid files).
 - **Zotero**: “Send to Zotero” (Export menu of a book's or a topic's notes) copies passages, notes, colours and locations into a note attached to the book's item, found by ISBN or title and author, or created from the book's details. Sending again updates the note, without duplicates; a topic gives one note per book. Notes stay in Foluna: changes made in Zotero do not come back. Requires Zotero 10 or later, open, with Settings › Advanced › “Allow other applications on this computer to communicate with Zotero”, and “Always Allow” on the first send.
@@ -77,6 +77,11 @@ brew install libmtp
 
 libmtp is loaded at run time: without it, the app works with “USB disk” Kindles only.
 Quit Android File Transfer (or any MTP tool) before plugging in the Kindle.
+
+Foluna keeps a single MTP session open while the Kindle is plugged in: libmtp resets the USB port of
+Kindles when a session closes, and recent models (Paperwhite Signature Edition) then drop their data link
+until they are plugged in again. If the Kindle does not show up at all, check that its screen says it is
+connected to the computer and that the cable carries data (many USB-C cables only charge).
 
 ## Data
 
