@@ -31,9 +31,9 @@ correspondance ci-dessous à la place des commandes du modèle.
 
 | Pièce du modèle BAMA | Équivalent dans Foluna |
 | --- | --- |
-| `./build.sh` | `scripts/bundle.sh` (release, construit `build/Foluna.app`, signé Apple Development, sinon « Alexandrie Dev », sinon ad hoc, puis copié dans `~/Applications` ; `FOLUNA_INSTALL=0` pour s'en passer) |
+| `./build.sh` | `scripts/bundle.sh` (release, construit `build/Foluna.app`, signé Apple Development, sinon « Alexandrie Dev », sinon ad hoc ; reste dans `build/`, `FOLUNA_INSTALL=1` le copie aussi dans `~/Applications`. La Foluna du quotidien est celle de `/Applications`, mise à jour par l'app) |
 | `./build.sh --debug` | `scripts/build.sh` (debug, sans bundle) |
-| `./build.sh --open` | `scripts/bundle.sh && open ~/Applications/Foluna.app` (quitter l'app avant, sinon la copie n'est pas mise à jour) |
+| `./build.sh --open` | `scripts/bundle.sh && open build/Foluna.app` (quitter la Foluna de `/Applications` avant : une seule app à la fois ouvre la Kindle en MTP) |
 | `UI/Grid.swift`, `tools/grid-lint.sh`, `tools/check-layout.swift`, `APP_GRID=1` | `Sources/Foluna/UI/Grid.swift` (jetons `Space`, sondes `.gridArea`/`.gridProbe`), `scripts/grid-lint.sh` (vues seulement), `swift scripts/check-layout.swift /tmp/foluna-shots/*-layout.json` (fichiers écrits par `scripts/snap.sh`), `FOLUNA_GRID=1` dessine la grille. Sondes posées sur la fiche du livre (zone `fiche`) |
 | `swift test` | `scripts/test.sh` (charge les plugins de macros si seules les Command Line Tools sont actives) ; `FOLUNA_FIXTURES=/dossier scripts/test.sh` pour les vrais livres |
 | Cible `<App>Kit` testable | `Sources/FolunaCore` (logique sans interface), tests dans `Tests/FolunaCoreTests` |

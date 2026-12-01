@@ -41,7 +41,7 @@ translations would benefit from a review by native speakers.
 ## Build and run
 
 ```bash
-scripts/bundle.sh               # builds build/Foluna.app (release) and copies it to ~/Applications
+scripts/bundle.sh               # builds build/Foluna.app (release); FOLUNA_INSTALL=1 also copies it to ~/Applications
 open build/Foluna.app
 ```
 

@@ -2,7 +2,7 @@
 # Construit build/Foluna.app (release ; l'exécutable et le code gardent le nom d'origine, Foluna). Signé avec un certificat Apple Development s'il existe,
 # sinon « Alexandrie Dev » (identité stable : macOS garde les autorisations d'une version à l'autre), sinon ad hoc.
 # Autre certificat : FOLUNA_SIGN_IDENTITY="Nom du certificat" scripts/bundle.sh
-# Copie ensuite l'app dans ~/Applications (FOLUNA_INSTALL=0 pour s'en passer).
+# L'app reste dans build/ ; FOLUNA_INSTALL=1 la copie aussi dans ~/Applications.
 set -e
 source "${0:A:h}/env.sh"
 cd "$ROOT"
@@ -94,13 +94,15 @@ else
   echo "⚠️  certificat « $IDENTITY » introuvable : signature ad hoc (macOS peut redemander ses autorisations à chaque version)"
 fi
 echo "✅ $APP"
-# Copie dans ~/Applications : Raccourcis et le Finder trouvent une seule Foluna, toujours à jour.
-# Une ancienne copie nommée Alexandrie.app est retirée.
-# La copie de build/ est retirée de LaunchServices. FOLUNA_INSTALL=0 garde seulement build/.
-if [[ "${FOLUNA_INSTALL:-1}" != 0 ]]; then
+LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+# Par défaut, rien n'est copié : la Foluna utilisée au quotidien est celle de /Applications, mise à jour par
+# l'app elle-même. La copie de build/ est retirée de LaunchServices, pour que Raccourcis et le Finder
+# n'en voient qu'une. FOLUNA_INSTALL=1 copie aussi l'app dans ~/Applications (une ancienne Alexandrie.app y est retirée).
+if [[ "${FOLUNA_INSTALL:-0}" != 1 ]]; then
+  "$LSREGISTER" -u "$APP" 2>/dev/null || true
+else
   DEST="$HOME/Applications/Foluna.app"
   LEGACY="$HOME/Applications/Alexandrie.app"
-  LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
   if pgrep -f "$DEST/Contents/MacOS/" >/dev/null || pgrep -f "$LEGACY/Contents/MacOS/" >/dev/null; then
     echo "⚠️  Foluna est ouverte : quittez-la puis relancez scripts/bundle.sh pour mettre à jour $DEST"
   else
