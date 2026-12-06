@@ -13,6 +13,7 @@ struct FolunaApp: App {
     @State private var contentIndexer = AppServices.shared.contentIndexer
     @State private var opds = AppServices.shared.opds
     @State private var backups = AppServices.shared.backups
+    @State private var dropFolder = AppServices.shared.dropFolder
     @State private var zotero = AppServices.shared.zotero
     /// Observé ici : l'App reconstruit les menus Livre et Kindle quand la sélection change.
     @ObservedObject private var menu = MenuState.shared
@@ -65,6 +66,7 @@ struct FolunaApp: App {
         Settings {
             SettingsView()
                 .environment(backups)
+                .environment(dropFolder)
                 .environment(zotero)
                 .environment(library)
                 .environment(kindle)

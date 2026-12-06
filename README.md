@@ -11,6 +11,7 @@ A Windows version (library and USB sending to Kindle and Kobo) is in progress in
 ## Features
 
 - Indexes one or more existing book folders (EPUB, MOBI, AZW3, AZW, PDF) **without ever modifying them**; a folder on an unplugged disk keeps its books, shown as unavailable until the disk is back.
+- **Drop folder** (Settings › Library): new books that arrive in a chosen folder, such as Downloads, are copied into the library on their own; the originals stay in place until “Move to Trash…” removes those whose copy is in the library (they go to the macOS Trash). Files already there when the folder is chosen are left alone.
 - Reads title, authors, language, publisher, summary and cover; search, sorting, filters by format and author.
 - Title, authors, publisher, publication date, ISBN, language, summary and tags can be corrected in the app;
   corrections are applied to the copies sent to the Kindle (the source file stays untouched).
@@ -92,7 +93,8 @@ Everything the app produces is in `~/Library/Application Support/Alexandrie/`:
 | `library.json` | library index |
 | `Covers/` | scaled-down covers |
 | `Conversions/` | converted AZW3 and EPUB files (cache) |
-| `Imports/` | books added by drag and drop, “Import”, or downloaded from an online catalogue |
+| `Imports/` | books added by drag and drop, “Import”, the drop folder, or downloaded from an online catalogue |
+| `drop-folder.json` | drop folder, and the files already copied from it |
 | `opds.json` | added online catalogues, and books downloaded from them |
 | `zotero.json` | Zotero items and notes linked to each book and topic |
 

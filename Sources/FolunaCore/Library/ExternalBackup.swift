@@ -13,7 +13,7 @@ public enum ExternalBackup {
     /// Nom d'avant Foluna : un dossier existant est renommé à la première sauvegarde.
     public static let legacyFolderName = "Sauvegarde Alexandrie"  // nom d'origine : ne pas changer
     /// Fichiers de données copiés chaque jour (ceux qui manquent sont ignorés).
-    public static let dataFiles = ["library.json", "folders.json", "readers.json", "reading.json",
+    public static let dataFiles = ["library.json", "folders.json", "drop-folder.json", "readers.json", "reading.json",
                                    "clippings.json", "researches.json", "opds.json", "zotero.json"]
     /// Dossiers tenus à jour (fichiers nouveaux ou modifiés copiés, fichiers disparus retirés).
     public static let mirroredFolders = ["Imports", "Covers"]

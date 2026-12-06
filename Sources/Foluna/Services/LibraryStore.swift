@@ -1212,6 +1212,17 @@ final class LibraryStore {
         Task { await rescan() }
     }
 
+    /// Copie les livres arrivés dans le dossier de dépôt (voir `DropFolderMonitor`).
+    /// Rend, pour chaque fichier copié, sa copie dans les imports.
+    func importFromDropFolder(_ urls: [URL]) -> [URL: URL] {
+        var copies: [URL: URL] = [:]
+        for url in urls {
+            if let copy = copyIntoImports([url]).first { copies[url] = copy }
+        }
+        if !copies.isEmpty { Task { await rescan() } }
+        return copies
+    }
+
     /// Ajoute un livre téléchargé d'un catalogue OPDS : copié dans les imports, indexé.
     /// Rend le livre ajouté, une fois le parcours de la bibliothèque terminé.
     func importDownloaded(_ file: URL) async -> Book? {

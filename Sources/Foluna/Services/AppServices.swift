@@ -11,6 +11,8 @@ final class AppServices {
     let updates = UpdateMonitor()
     /// Sauvegarde dans un dossier choisi (iCloud Drive…), avec la restauration appliquée à ce lancement.
     let backups: BackupMonitor
+    /// Dossier de dépôt : ses nouveaux livres sont copiés dans la bibliothèque.
+    lazy var dropFolder = DropFolderMonitor(library: library)
     lazy var reading = ReadingStore(directories: library.directories)
     lazy var researches = ResearchStore(directories: library.directories, kindle: kindle)
     lazy var contentIndexer = ContentIndexer(directories: library.directories)

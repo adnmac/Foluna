@@ -289,6 +289,34 @@
         }
       }
     },
+    "%@ : disque débranché ou dossier déplacé. La surveillance reprendra quand il sera de retour." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: disk disconnected or folder moved. Watching will resume when it is back."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: schijf losgekoppeld of map verplaatst. Het volgen gaat verder zodra ze terug is."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: Laufwerk getrennt oder Ordner verschoben. Die Überwachung wird fortgesetzt, sobald er wieder da ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: disco desconectado o carpeta movida. La vigilancia se reanudará cuando vuelva a estar disponible."
+          }
+        }
+      }
+    },
     "%@ · %@" : {
       "localizations" : {
         "fr" : {
@@ -5932,6 +5960,90 @@
         }
       }
     },
+    "Ce dossier contient « %@ », un dossier de livres de la bibliothèque." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This folder contains “%@”, a book folder of the library."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze map bevat ‘%@’, een boekenmap van de bibliotheek."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Ordner enthält „%@“, einen Bücherordner der Bibliothek."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta carpeta contiene «%@», una carpeta de libros de la biblioteca."
+          }
+        }
+      }
+    },
+    "Ce dossier est déjà lu par la bibliothèque : ses livres y apparaissent sans être copiés." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The library already reads this folder: its books appear there without being copied."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De bibliotheek leest deze map al: de boeken verschijnen er zonder te worden gekopieerd."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Bibliothek liest diesen Ordner bereits: Seine Bücher erscheinen dort, ohne kopiert zu werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La biblioteca ya lee esta carpeta: sus libros aparecen en ella sin copiarse."
+          }
+        }
+      }
+    },
+    "Ce dossier fait partie des données de Foluna." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This folder is part of Foluna's data."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze map hoort bij de gegevens van Foluna."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Ordner gehört zu den Daten von Foluna."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta carpeta forma parte de los datos de Foluna."
+          }
+        }
+      }
+    },
     "Ce livre est protégé par DRM : il ne peut pas être converti." : {
       "localizations" : {
         "de" : {
@@ -6404,6 +6516,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elke dag worden de index (je correcties, boekenplanken, prullenmand), de notities en markeringen, de thema's, de leesposities en de catalogi gekopieerd naar ‘Sauvegarde Foluna’, samen met de geïmporteerde of gedownloade boeken en de omslagen; de laatste 30 dagen blijven bewaard. Je boekenmappen worden niet gekopieerd: ze blijven waar ze zijn."
+          }
+        }
+      }
+    },
+    "Chaque livre qui arrive dans ce dossier (EPUB, MOBI, AZW3, AZW, PDF) est copié dans la bibliothèque ; l'original reste en place. Les fichiers déjà présents au moment du choix ne sont pas importés." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each book that arrives in this folder (EPUB, MOBI, AZW3, AZW, PDF) is copied into the library; the original stays where it is. Files already there when the folder is chosen are not imported."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elk boek dat in deze map aankomt (EPUB, MOBI, AZW3, AZW, PDF) wordt naar de bibliotheek gekopieerd; het origineel blijft staan. Bestanden die er al stonden toen de map werd gekozen, worden niet geïmporteerd."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedes Buch, das in diesem Ordner ankommt (EPUB, MOBI, AZW3, AZW, PDF), wird in die Bibliothek kopiert; das Original bleibt, wo es ist. Dateien, die beim Auswählen schon dort lagen, werden nicht importiert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada libro que llega a esta carpeta (EPUB, MOBI, AZW3, AZW, PDF) se copia en la biblioteca; el original se queda donde está. Los archivos que ya estaban al elegir la carpeta no se importan."
           }
         }
       }
@@ -8396,6 +8536,62 @@
         }
       }
     },
+    "Dossier de dépôt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop Folder"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inbox-map"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingangsordner"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carpeta de entrada"
+          }
+        }
+      }
+    },
+    "Dossier de dépôt : les nouveaux livres qui y arrivent sont copiés dans la bibliothèque." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop folder: new books that arrive there are copied into the library."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inbox-map: nieuwe boeken die er aankomen, worden naar de bibliotheek gekopieerd."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingangsordner: Neue Bücher, die dort ankommen, werden in die Bibliothek kopiert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carpeta de entrada: los libros nuevos que llegan a ella se copian en la biblioteca."
+          }
+        }
+      }
+    },
     "Dossier de sauvegarde : iCloud Drive, un disque externe… Foluna y crée « Sauvegarde Foluna »." : {
       "localizations" : {
         "de" : {
@@ -8588,6 +8784,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Van dezelfde auteur"
+          }
+        }
+      }
+    },
+    "Déjà copiés dans la bibliothèque" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already copied into the library"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al naar de bibliotheek gekopieerd"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereits in die Bibliothek kopiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya copiados en la biblioteca"
           }
         }
       }
@@ -11274,6 +11498,34 @@
         }
       }
     },
+    "Importer automatiquement les nouveaux livres" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import new books automatically"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nieuwe boeken automatisch importeren"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Bücher automatisch importieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar automáticamente los libros nuevos"
+          }
+        }
+      }
+    },
     "Importer des livres" : {
       "localizations" : {
         "de" : {
@@ -11438,6 +11690,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kan de leespositie niet bewaren: %@"
+          }
+        }
+      }
+    },
+    "Impossible d'enregistrer le dossier de dépôt : %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unable to save the drop folder: %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan de inbox-map niet bewaren: %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingangsordner kann nicht gesichert werden: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede guardar la carpeta de entrada: %@"
           }
         }
       }
@@ -14620,6 +14900,156 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zet de geselecteerde boeken in de wachtrij: ze gaan zodra de e-reader is aangesloten (⌘K)"
+          }
+        }
+      }
+    },
+    "Mettre à la Corbeille" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to Trash"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verplaats naar prullenmand"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den Papierkorb legen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trasladar a la Papelera"
+          }
+        }
+      }
+    },
+    "Mettre à la Corbeille %lld fichiers déjà copiés ?" : {
+      "localizations" : {
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Mettre à la Corbeille le fichier déjà copié ?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Mettre à la Corbeille les %lld fichiers déjà copiés ?"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Move the file already copied to the Trash?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Move the %lld files already copied to the Trash?"
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Het al gekopieerde bestand naar de prullenmand verplaatsen?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "De %lld al gekopieerde bestanden naar de prullenmand verplaatsen?"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Die bereits kopierte Datei in den Papierkorb legen?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Die %lld bereits kopierten Dateien in den Papierkorb legen?"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "¿Trasladar a la Papelera el archivo ya copiado?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "¿Trasladar a la Papelera los %lld archivos ya copiados?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Mettre à la Corbeille…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to Trash…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verplaats naar prullenmand…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den Papierkorb legen …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trasladar a la Papelera…"
           }
         }
       }
@@ -18728,6 +19158,34 @@
         }
       }
     },
+    "Retirer du dossier de dépôt les fichiers dont la copie est dans la bibliothèque" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from the drop folder the files whose copy is in the library"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bestanden waarvan de kopie in de bibliotheek staat, uit de inbox-map halen"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien, deren Kopie in der Bibliothek ist, aus dem Eingangsordner entfernen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar de la carpeta de entrada los archivos cuya copia está en la biblioteca"
+          }
+        }
+      }
+    },
     "Retirer l'étiquette" : {
       "localizations" : {
         "de" : {
@@ -19938,6 +20396,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alleen EPUB, MOBI en AZW3 zonder DRM kunnen ernaast worden gelezen."
+          }
+        }
+      }
+    },
+    "Seuls les fichiers dont la copie est dans la bibliothèque quittent le dossier de dépôt. Ils restent récupérables dans la Corbeille de macOS tant que vous ne la videz pas." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only files whose copy is in the library leave the drop folder. They can be recovered from the macOS Trash until you empty it."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen bestanden waarvan de kopie in de bibliotheek staat, verlaten de inbox-map. Ze blijven terug te halen uit de macOS-prullenmand zolang je die niet leegmaakt."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur Dateien, deren Kopie in der Bibliothek ist, verlassen den Eingangsordner. Sie bleiben im macOS-Papierkorb wiederherstellbar, solange Sie ihn nicht leeren."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo salen de la carpeta de entrada los archivos cuya copia está en la biblioteca. Se pueden recuperar de la Papelera de macOS mientras no la vacíes."
           }
         }
       }
@@ -24608,6 +25094,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "‘%1$@’ is met DRM beveiligd: het kan niet gelezen worden op deze %2$@."
+          }
+        }
+      }
+    },
+    "« %@ » n'a pas pu être placé dans la Corbeille." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” could not be moved to the Trash."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘%@’ kon niet naar de prullenmand worden verplaatst."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ konnte nicht in den Papierkorb gelegt werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo trasladar «%@» a la Papelera."
           }
         }
       }

@@ -902,6 +902,7 @@ struct SelfTest {
         await checkReaders(library: library)
         await checkZotero(library: library)
         await checkExternalBackup(library: library)
+        await checkDropFolder(library: library)
     }
 
     /// S-096 à S-098 : une Kobo et une liseuse USB simulées par des dossiers (envoi en EPUB, notes, dossier choisi).
@@ -1013,6 +1014,58 @@ struct SelfTest {
         check("zotero : accès désactivé expliqué", zotero.status == .disabled
               && zotero.message?.contains("Réglages › Avancés") == true, zotero.message ?? "")
         for c in kindle.clippings where c.uid?.hasPrefix("zotero-") == true { kindle.deleteClipping(c.id) }
+    }
+
+    /// Dossier de dépôt : un nouveau livre est copié dans la bibliothèque, l'existant est ignoré,
+    /// et l'original part à la corbeille (ici un dossier de test) seulement une fois la copie indexée.
+    private mutating func checkDropFolder(library: LibraryStore) async {
+        let fm = FileManager.default
+        // À côté du dossier de test : dedans, il ferait partie des données de l'app et serait refusé.
+        let depot = URL(fileURLWithPath: library.directories.base.path + "-depot", isDirectory: true)
+        let trash = URL(fileURLWithPath: library.directories.base.path + "-corbeille", isDirectory: true)
+        try? fm.removeItem(at: depot)
+        try? fm.removeItem(at: trash)
+        defer {
+            try? fm.removeItem(at: depot)
+            try? fm.removeItem(at: trash)
+        }
+        guard (try? fm.createDirectory(at: depot, withIntermediateDirectories: true)) != nil,
+              (try? fm.createDirectory(at: trash, withIntermediateDirectories: true)) != nil,
+              let old = try? Self.makeEPUB(title: "Déjà là", author: "Ancien Auteur", in: depot) else {
+            check("dépôt : dossiers de test", false)
+            return
+        }
+        let drop = DropFolderMonitor(library: library)
+        check("dépôt : dossier de l'app refusé",
+              drop.setFolder(library.directories.base.appendingPathComponent("Dépôt", isDirectory: true)) != nil && drop.folder == nil)
+        check("dépôt : dossier de livres refusé",
+              library.folders.first.map { drop.setFolder(URL(fileURLWithPath: $0.path)) != nil } == true && drop.folder == nil)
+        check("dépôt : dossier choisi", drop.setFolder(depot) == nil && drop.isEnabled)
+
+        let count = library.books.count
+        guard let new = try? Self.makeEPUB(title: "Arrivé au dépôt", author: "Nouvelle Autrice", in: depot) else {
+            check("dépôt : livre déposé", false)
+            return
+        }
+        // FSEvents ignore les fichiers écrits par Foluna elle-même (`IgnoreSelf`) : passage déclenché ici,
+        // comme le ferait le dépôt d'une autre app. Le livre est copié au passage suivant, une fois stable.
+        drop.scan()
+        await Self.wait { library.books.contains { $0.title == "Arrivé au dépôt" } && !library.isScanning }
+        let arrived = library.books.first { $0.title == "Arrivé au dépôt" }
+        check("dépôt : nouveau livre copié dans Imports", arrived?.isImported == true
+              && arrived?.path.hasPrefix(library.directories.imports.path) == true, arrived?.path ?? "absent")
+        check("dépôt : livre déjà présent ignoré", !library.books.contains { $0.title == "Déjà là" }
+              && library.books.count == count + 1, "\(library.books.count - count) ajout(s)")
+        check("dépôt : originaux laissés en place", fm.fileExists(atPath: new.path) && fm.fileExists(atPath: old.path))
+        check("dépôt : seul le fichier copié se vide", drop.trashable == [new.lastPathComponent], "\(drop.trashable)")
+
+        drop.trashImported { url in try FileManager.default.moveItem(at: url, to: trash.appendingPathComponent(url.lastPathComponent)) }
+        check("dépôt : original à la corbeille, copie gardée", !fm.fileExists(atPath: new.path)
+              && fm.fileExists(atPath: trash.appendingPathComponent(new.lastPathComponent).path)
+              && fm.fileExists(atPath: old.path) && arrived.map { fm.fileExists(atPath: $0.path) } == true
+              && drop.trashable.isEmpty)
+        drop.setEnabled(false)
+        check("dépôt : surveillance coupée", !drop.isEnabled)
     }
 
     /// Sauvegarde dans un dossier choisi (iCloud Drive, disque externe) et restauration au lancement suivant.

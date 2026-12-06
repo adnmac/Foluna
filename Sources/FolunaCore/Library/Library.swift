@@ -224,6 +224,8 @@ public struct AppDirectories: Sendable {
     public var readingLog: URL { base.appendingPathComponent("reading.json") }
     /// Dossiers de livres (voir `LibraryFolders`).
     public var folders: URL { base.appendingPathComponent("folders.json") }
+    /// Dossier de dépôt surveillé (voir `DropFolder`).
+    public var dropFolder: URL { base.appendingPathComponent("drop-folder.json") }
     /// Notes et surlignages importés des Kindle (voir `KindleClippings`).
     public var clippings: URL { base.appendingPathComponent("clippings.json") }
     /// Recherches et leurs thèmes (voir `ResearchList`).

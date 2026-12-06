@@ -163,6 +163,10 @@ enum Snapshot {
             backups.folder = disk
             backups.isEnabled = true
             await backups.backUpNow()
+            // Dossier de dépôt : à côté du dossier de test (dedans, il serait refusé).
+            let depot = URL(fileURLWithPath: library.directories.base.path + "-depot", isDirectory: true)
+            try? FileManager.default.createDirectory(at: depot, withIntermediateDirectories: true)
+            AppServices.shared.dropFolder.setFolder(depot)
             let main = mainWindow
             openSettings()
             try? await Task.sleep(for: .seconds(1))
@@ -343,7 +347,7 @@ enum Snapshot {
         for (name, view) in sheets {
             let host = NSHostingController(rootView: view.environment(library).environment(kindle)
                 .environment(AppServices.shared.researches).environment(AppServices.shared.opds)
-                .environment(AppServices.shared.backups))
+                .environment(AppServices.shared.backups).environment(AppServices.shared.dropFolder))
             host.sizingOptions = [.preferredContentSize]
             // Sans barre de titre, comme une feuille : la capture montre tout le contenu, rien d'autre.
             let window = NSWindow(contentViewController: host)

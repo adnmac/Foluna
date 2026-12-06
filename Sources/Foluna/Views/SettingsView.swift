@@ -193,6 +193,7 @@ struct SettingsView: View {
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }
+                DropFolderSection()
                 Section("Bibliothèque") {
                     LabeledContent("Données de l'app") {
                         Button("Afficher dans le Finder") {
