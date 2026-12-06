@@ -7,6 +7,7 @@ struct ContentView: View {
     @Environment(LibraryStore.self) private var library
     @Environment(KindleMonitor.self) private var kindle
     @Environment(UpdateMonitor.self) private var updates
+    @Environment(DropFolderMonitor.self) private var dropFolder
     @Environment(\.undoManager) private var undoManager
     @Environment(\.openSettings) private var openSettings
     @Environment(\.openWindow) private var openWindow
@@ -238,6 +239,9 @@ struct ContentView: View {
                 if !search.trimmingCharacters(in: .whitespaces).isEmpty && sidebar != .kindle && sidebar != .notes
                     && sidebar?.isThematic != true && sidebar?.catalogID == nil {
                     SearchScopeBar(scope: $searchScope, exact: $contentSearchExact)
+                }
+                if case let offer = dropFolder.offer, !offer.isEmpty {
+                    DropFolderBanner(names: offer)
                 }
                 if let release = updates.releaseBanner {
                     ReleaseBanner(release: release)

@@ -340,6 +340,9 @@ enum Snapshot {
             ("accueil", AnyView(OnboardingView().frame(width: 900, height: 620))),
             ("recherches", AnyView(ResearchesSheet(selected: AppServices.shared.researches.researches.first?.id))),
             ("catalogues", AnyView(OPDSCatalogsSheet())),
+            // Bandeau de la fenêtre principale après un import depuis le dossier de dépôt.
+            ("bandeau-depot", AnyView(DropFolderBanner(names: ["Le Tour du monde en quatre-vingts jours.epub"])
+                .frame(width: 900))),
         ]
         // Un rapport factice, pour la feuille « plantage » (dossier de test seulement).
         CrashReports.shared.store(Data("{}".utf8))

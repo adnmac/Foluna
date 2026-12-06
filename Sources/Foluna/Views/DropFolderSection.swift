@@ -81,3 +81,37 @@ struct DropFolderSection: View {
         }
     }
 }
+
+/// Fenêtre principale : après un import depuis le dossier de dépôt, propose d'en retirer les originaux,
+/// maintenant que leur copie est dans la bibliothèque.
+struct DropFolderBanner: View {
+    @Environment(DropFolderMonitor.self) private var drop
+    let names: [String]
+
+    var body: some View {
+        HStack(alignment: .top, spacing: Space.md) {
+            Image(systemName: "tray.and.arrow.down.fill").font(.title2).foregroundStyle(Palette.info)
+            VStack(alignment: .leading, spacing: Space.xs) {
+                Text("\(names.count) livres du dossier de dépôt ont été copiés dans la bibliothèque")
+                    .font(.callout.weight(.semibold))
+                Text(names.map { ($0 as NSString).deletingPathExtension }.joined(separator: " · "))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                if let folder = drop.folder {
+                    Text("\(names.count) originaux sont toujours dans « \(folder.lastPathComponent) ».")
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .font(.caption)
+            Spacer(minLength: 8)
+            Button("Mettre à la Corbeille") { drop.trashImported(only: names) }
+                .buttonStyle(.borderedProminent)
+                .help("Les originaux vont dans la Corbeille de macOS, d'où ils restent récupérables ; les copies restent dans la bibliothèque")
+            Button("Garder") { drop.dismissOffer() }
+                .help("Laisser les originaux dans le dossier de dépôt (Réglages › Bibliothèque permet de les retirer plus tard)")
+        }
+        .banner(Palette.info)
+        .overlay(alignment: .bottom) { Divider() }
+    }
+}

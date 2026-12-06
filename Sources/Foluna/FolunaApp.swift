@@ -31,6 +31,7 @@ struct FolunaApp: App {
                 .environment(contentIndexer)
                 .environment(opds)
                 .environment(zotero)
+                .environment(dropFolder)
                 .frame(minWidth: 960, minHeight: 600)
                 // FOLUNA_GRID=1 : grille de 8 pt, zones et sondes dessinées sur la fenêtre.
                 .overlay { if GridOverlay.enabled { GridOverlay() } }

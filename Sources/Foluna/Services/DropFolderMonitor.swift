@@ -14,6 +14,8 @@ final class DropFolderMonitor {
     private(set) var message: String?
     /// Livres importés depuis le lancement.
     private(set) var importedThisSession = 0
+    /// Fichiers copiés depuis la dernière proposition de vider le dossier (bandeau de la fenêtre principale).
+    private(set) var offered: Set<String> = []
 
     @ObservationIgnored private let library: LibraryStore
     @ObservationIgnored private let file: URL
@@ -72,11 +74,26 @@ final class DropFolderMonitor {
         return DropFolder.trashable(state: state, listing: DropFolder.listing(folder), libraryPaths: paths)
     }
 
-    /// Place dans la Corbeille de macOS les originaux déjà copiés ; rien n'est supprimé définitivement.
-    func trashImported(moveToTrash: LibraryTrash.MoveToTrash = LibraryTrash.systemTrash) {
+    /// Originaux copiés depuis la dernière proposition, et dont la copie est déjà indexée : le bandeau
+    /// propose de les mettre à la Corbeille. Vide tant que rien n'a été importé (le dossier n'est alors pas relu).
+    var offer: [String] {
+        guard !offered.isEmpty else { return [] }
+        return trashable.filter(offered.contains)
+    }
+
+    /// « Garder » : plus de proposition pour ces fichiers ; les Réglages permettent toujours de les retirer.
+    func dismissOffer() {
+        offered = []
+    }
+
+    /// Place dans la Corbeille de macOS les originaux déjà copiés (`only` : ceux-là seulement) ;
+    /// rien n'est supprimé définitivement.
+    func trashImported(only: [String]? = nil, moveToTrash: LibraryTrash.MoveToTrash = LibraryTrash.systemTrash) {
         guard let folder else { return }
         var failures: [String] = []
-        for name in trashable {
+        let names = only.map { Set($0) }.map { chosen in trashable.filter(chosen.contains) } ?? trashable
+        for name in names {
+            offered.remove(name)
             do {
                 try moveToTrash(folder.appendingPathComponent(name))
                 state.imported[name] = nil
@@ -115,6 +132,7 @@ final class DropFolderMonitor {
                 guard let copy = copies[folder.appendingPathComponent(name)], let signature = listing[name] else { continue }
                 state.imported[name] = DropFolder.Imported(signature: signature, copy: Self.canonical(copy.path))
                 importedThisSession += 1
+                offered.insert(name)
             }
         }
         // Fichiers nouveaux ou changés depuis le passage précédent : relus quand ils auront fini d'être écrits.

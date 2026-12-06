@@ -1058,6 +1058,10 @@ struct SelfTest {
               && library.books.count == count + 1, "\(library.books.count - count) ajout(s)")
         check("dépôt : originaux laissés en place", fm.fileExists(atPath: new.path) && fm.fileExists(atPath: old.path))
         check("dépôt : seul le fichier copié se vide", drop.trashable == [new.lastPathComponent], "\(drop.trashable)")
+        check("dépôt : la fenêtre propose de vider le dossier", drop.offer == [new.lastPathComponent], "\(drop.offer)")
+        drop.dismissOffer()
+        check("dépôt : « Garder » retire la proposition, pas le fichier",
+              drop.offer.isEmpty && drop.trashable == [new.lastPathComponent])
 
         drop.trashImported { url in try FileManager.default.moveItem(at: url, to: trash.appendingPathComponent(url.lastPathComponent)) }
         check("dépôt : original à la corbeille, copie gardée", !fm.fileExists(atPath: new.path)
